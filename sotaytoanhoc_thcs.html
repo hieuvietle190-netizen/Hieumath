@@ -1,0 +1,2304 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sổ tay Toán THCS — Tổng hợp lý thuyết & công thức (Lớp 6 – 9)</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Lexend -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6.4.0 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+  <!-- MathJax 3 với các macro quen thuộc của giáo viên Toán Việt Nam -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        macros: {
+          wideparen: ["\\overset{\\frown}{#1}", 1],
+          overparen: ["\\overset{\\frown}{#1}", 1],
+          heva: ["\\left\\{\\begin{aligned}#1\\end{aligned}\\right.", 1],
+          hoac: ["\\left[\\begin{aligned}#1\\end{aligned}\\right.", 1]
+        }
+      },
+      svg: {
+        fontCache: 'global',
+        mtextInheritFont: true
+      }
+    };
+  </script>
+  <script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <!-- TikZJax để hỗ trợ vẽ hình học bằng <script type="text/tikz"> -->
+  <link rel="stylesheet" href="https://tikzjax.com/v1/tikzjax.css" />
+  <script defer src="https://tikzjax.com/v1/tikzjax.js"></script>
+
+  <style>
+    /* ==========================================================================
+       1. HỆ THỐNG MÀU SẮC ĐỘNG THEO KHỐI LỚP & CƠ BẢN
+       ========================================================================== */
+    :root {
+      --a1: #1D4ED8;
+      --a2: #4F46E5;
+      --tint: #e8f0fe;
+      --tint-ink: #1e3a8a;
+    }
+
+    body[data-grade="lop6"] {
+      --a1: #0E9F6E;
+      --a2: #2BB5A0;
+      --tint: #e8f8f1;
+      --tint-ink: #065f46;
+    }
+    body[data-grade="lop7"] {
+      --a1: #0B7285;
+      --a2: #3B82C4;
+      --tint: #e7f6f9;
+      --tint-ink: #0b4f5c;
+    }
+    body[data-grade="lop8"] {
+      --a1: #2F6FED;
+      --a2: #7C5CFC;
+      --tint: #eef3ff;
+      --tint-ink: #1e3a8a;
+    }
+    body[data-grade="lop9"] {
+      --a1: #1D4ED8;
+      --a2: #4F46E5;
+      --tint: #e8f0fe;
+      --tint-ink: #1e3a8a;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: #F3F6FC;
+      font-family: 'Plus Jakarta Sans', 'Lexend', system-ui, -apple-system, sans-serif;
+      color: #1e293b;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Đảm bảo công thức khối MathJax dài tự cuộn ngang trên mobile, không vỡ layout */
+    mjx-container[display="true"] {
+      max-width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      display: block !important;
+      padding: 4px 0;
+    }
+
+    /* ==========================================================================
+       2. HEADER STICKY & THANH TÌM KIẾM
+       ========================================================================== */
+    .app-header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 1030;
+    }
+    /* Dải màu gradient 3px đặc trưng dưới header */
+    .app-header::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--a1), var(--a2));
+    }
+
+    .header-inner {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Cụm thương hiệu (nhấn vào mở popup tác giả) */
+    .brand-trigger {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+      transition: opacity 0.15s ease;
+    }
+    .brand-trigger:hover {
+      opacity: 0.86;
+    }
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--a1), var(--a2));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px color-mix(in srgb, var(--a1) 28%, transparent);
+    }
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .brand-name {
+      font-size: 1.2rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--a1), var(--a2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+    .brand-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--tint);
+      color: var(--tint-ink);
+      border: 1px solid color-mix(in srgb, var(--a1) 24%, #ffffff);
+      letter-spacing: 0.01em;
+    }
+    .brand-sub {
+      font-size: 0.76rem;
+      color: #64748b;
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    /* Ô tìm kiếm nhanh */
+    .search-wrap {
+      position: relative;
+      width: 340px;
+      max-width: 100%;
+    }
+    .search-input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      color: #94a3b8;
+      font-size: 0.88rem;
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: 9px 34px 9px 36px;
+      border-radius: 12px;
+      border: 1.5px solid #dbe2ef;
+      background: #f8fafc;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: #1e293b;
+      transition: all 0.15s ease;
+    }
+    .search-input::placeholder {
+      color: #94a3b8;
+    }
+    .search-input:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--a1);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--a1) 16%, transparent);
+    }
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      border: 0;
+      background: transparent;
+      color: #94a3b8;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-clear:hover {
+      color: #475569;
+      background: #e2e8f0;
+    }
+    .search-clear.show {
+      display: flex;
+    }
+
+    .search-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border: 1px solid #dbe2ef;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+      max-height: 340px;
+      overflow-y: auto;
+      z-index: 1100;
+    }
+    .search-dropdown.show {
+      display: block;
+    }
+    .search-item {
+      width: 100%;
+      text-align: left;
+      border: 0;
+      border-bottom: 1px solid #f1f5f9;
+      background: #ffffff;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background 0.12s ease;
+    }
+    .search-item:last-child {
+      border-bottom: 0;
+    }
+    .search-item:hover {
+      background: var(--tint);
+    }
+    .search-item-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .search-item-meta {
+      font-size: 0.75rem;
+      color: #64748b;
+    }
+    .search-empty {
+      padding: 14px;
+      font-size: 0.85rem;
+      color: #64748b;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       3. BỐ CỤC HAI CỘT THÔNG MINH (SIDEBAR + NỘI DUNG)
+       ========================================================================== */
+    .main-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 100%;
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 20px;
+      flex: 1;
+    }
+
+    .sidebar-panel,
+    .lt-panel {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 22px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(27, 37, 89, 0.06), 0 1px 2px rgba(27, 37, 89, 0.04);
+    }
+    /* Dải màu gradient 4px trên đỉnh 2 khung */
+    .sidebar-panel::before,
+    .lt-panel::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--a1), var(--a2));
+    }
+
+    .ctl-group {
+      margin-bottom: 18px;
+    }
+    .ctl-group:last-child {
+      margin-bottom: 0;
+    }
+    .ctl-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-bottom: 9px;
+    }
+
+    /* 4 nút Khối lớp luôn nằm gọn trên 1 hàng bằng CSS Grid */
+    .grade-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .grade-btn {
+      border: 1.5px solid #dbe2ef;
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 8px 4px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .grade-btn:hover {
+      border-color: var(--a1);
+      color: #1e293b;
+      background: #ffffff;
+    }
+    .grade-btn.active {
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--a1), var(--a2));
+      color: #ffffff;
+      box-shadow: 0 4px 10px color-mix(in srgb, var(--a1) 28%, transparent);
+    }
+
+    /* Nút chọn chương (.chips / .chip) */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .chip {
+      border: 1.5px solid #dbe2ef;
+      background: #ffffff;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+      font-family: inherit;
+      line-height: 1.3;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+    .chip:hover {
+      border-color: var(--a1);
+      color: #1e293b;
+    }
+    .chip.active {
+      border-color: var(--a1);
+      background: var(--tint);
+      color: var(--tint-ink);
+      font-weight: 700;
+    }
+
+    /* Danh sách bài học (.bai-list / .bai-item) */
+    .bai-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+    .bai-item {
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      color: #334155;
+      background: #ffffff;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+    .bai-item:hover {
+      border-color: var(--a1);
+      background: #f8faff;
+    }
+    .bai-item.is-checked {
+      border-color: var(--a1);
+      background: var(--tint);
+      color: var(--tint-ink);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       4. CỘT PHẢI: NỘI DUNG LÝ THUYẾT (KẾ THỪA CHUẨN IRIS MATH)
+       ========================================================================== */
+    .lt-panel {
+      min-height: 360px;
+    }
+    .lt-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid #eef2f7;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .lt-eyebrow {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--tint-ink);
+      margin-bottom: 5px;
+    }
+    .lt-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.3;
+      margin: 0;
+      color: #1e293b;
+      text-wrap: balance;
+    }
+
+    .lt-body {
+      font-size: 0.98rem;
+      line-height: 1.75;
+      color: #27324a;
+      max-width: 82ch;
+    }
+    .lt-body h4 {
+      font-size: 1.06rem;
+      font-weight: 800;
+      margin: 22px 0 8px;
+      color: var(--tint-ink);
+    }
+    .lt-body h4:first-child {
+      margin-top: 0;
+    }
+    .lt-body p {
+      margin: 0 0 10px;
+    }
+    .lt-body ul, .lt-body ol {
+      padding-left: 1.35rem;
+      margin: 6px 0 10px;
+    }
+    .lt-body li {
+      margin-bottom: 5px;
+    }
+
+    /* Bảng chuẩn đẹp */
+    .lt-table-wrap {
+      overflow-x: auto;
+      margin: 10px 0 14px;
+    }
+    .lt-body table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 0.92rem;
+      background: #ffffff;
+    }
+    .lt-body th, .lt-body td {
+      border: 1px solid #d5dbe8;
+      padding: 8px 12px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .lt-body td.text-left {
+      text-align: left;
+    }
+    .lt-body th {
+      background: var(--tint);
+      color: var(--tint-ink);
+      font-weight: 700;
+    }
+
+    /* Các hộp nội dung học thuật */
+    .lt-def, .lt-formula, .lt-warn, .lt-ex, .lt-sum {
+      margin: 12px 0;
+      padding: 13px 16px;
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+    .lt-def > strong:first-child,
+    .lt-formula > strong:first-child,
+    .lt-warn > strong:first-child,
+    .lt-ex > strong:first-child,
+    .lt-sum > strong:first-child {
+      display: inline-block;
+      margin-right: 4px;
+    }
+
+    .lt-def {
+      background: var(--tint);
+      border: 1px solid color-mix(in srgb, var(--a1) 28%, #ffffff);
+    }
+    .lt-def > strong:first-child {
+      color: var(--tint-ink);
+    }
+
+    .lt-formula {
+      background: #f6f8fc;
+      border: 1px solid #d5dbe8;
+    }
+    .lt-formula > strong:first-child {
+      color: #334155;
+    }
+
+    .lt-warn {
+      background: #fff7e6;
+      border: 1px solid #f3d28b;
+    }
+    .lt-warn > strong:first-child {
+      color: #92400e;
+    }
+
+    .lt-ex {
+      background: #ffffff;
+      border: 1px solid #dfe5f1;
+      box-shadow: 0 1px 3px rgba(30, 41, 59, 0.06);
+    }
+    .lt-ex-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .lt-ex-label {
+      font-weight: 800;
+      color: var(--a1);
+    }
+    .btn-toggle-sol {
+      border: 1px solid #d5dbe8;
+      background: #f8fafc;
+      color: #475569;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+    .btn-toggle-sol:hover {
+      border-color: var(--a1);
+      color: var(--tint-ink);
+      background: var(--tint);
+    }
+
+    .lt-sol {
+      margin-top: 10px;
+      padding: 11px 14px;
+      background: #f7f9fd;
+      border-radius: 10px;
+      border-top: 1px dashed #c7d0e2;
+    }
+    .lt-sol.is-hidden {
+      display: none;
+    }
+    .lt-sol > strong:first-child {
+      color: #475569;
+    }
+
+    .lt-sum {
+      background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--a1) 10%, #ffffff),
+        color-mix(in srgb, var(--a2) 10%, #ffffff)
+      );
+      border: 1px solid color-mix(in srgb, var(--a1) 25%, #ffffff);
+    }
+    .lt-sum > strong:first-child {
+      color: var(--tint-ink);
+    }
+    .lt-sum ul {
+      margin-bottom: 0;
+    }
+
+    /* Thanh nút hành động cuối bài */
+    .lt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid #e6eaf3;
+    }
+    .lt-nav, .lt-tools {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lt-btn {
+      border: 1px solid #d5dbe8;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: #334155;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .lt-btn:hover:not(:disabled) {
+      border-color: var(--a1);
+      color: var(--tint-ink);
+      background: var(--tint);
+    }
+    .lt-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+    .lt-btn-primary {
+      background: linear-gradient(135deg, var(--a1), var(--a2));
+      color: #ffffff;
+      border: 0;
+    }
+    .lt-btn-primary:hover {
+      filter: brightness(1.06);
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--a1), var(--a2));
+    }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #6b7a99;
+      padding: 16px 14px 26px;
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       5. POPUP THÔNG TIN TÁC GIẢ & TOAST
+       ========================================================================== */
+    .author-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .author-modal-overlay.show {
+      display: flex;
+    }
+    .author-modal-box {
+      background: #ffffff;
+      border-radius: 18px;
+      max-width: 390px;
+      width: 100%;
+      padding: 28px 26px 24px;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+      text-align: center;
+      animation: modalPop 0.18s ease;
+    }
+    @keyframes modalPop {
+      from { transform: scale(0.94); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .author-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: none;
+      border: none;
+      font-size: 1.1rem;
+      color: #94a3b8;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .author-modal-close:hover {
+      color: #475569;
+    }
+    .author-modal-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      background: linear-gradient(135deg, var(--a1), var(--a2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 1.7rem;
+      box-shadow: 0 0 0 3px #ffffff, 0 0 0 5px var(--tint);
+    }
+    .author-modal-name {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #1e293b;
+      margin-bottom: 8px;
+    }
+    .author-modal-cred {
+      font-size: 0.85rem;
+      color: #475569;
+      margin-bottom: 6px;
+      line-height: 1.55;
+    }
+    .author-modal-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0 12px;
+    }
+    .author-modal-stats > div {
+      background: var(--tint);
+      border-radius: 12px;
+      padding: 10px 4px;
+      display: grid;
+      gap: 2px;
+    }
+    .author-modal-stats b {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--tint-ink);
+    }
+    .author-modal-stats span {
+      font-size: 0.72rem;
+      color: #475569;
+    }
+    .author-modal-note {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #dbe3f0;
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    .toast-box {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 2100;
+      background: #1e293b;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+    .toast-box.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       6. RESPONSIVE (DESKTOP >= 992px & MOBILE <= 576px)
+       ========================================================================== */
+    @media (min-width: 992px) {
+      .main-layout {
+        flex-direction: row;
+        align-items: flex-start;
+        padding: 28px 20px;
+      }
+      .sidebar-panel {
+        width: 330px;
+        flex-shrink: 0;
+        position: sticky;
+        top: 82px;
+        max-height: calc(100vh - 104px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+      }
+      .lt-panel {
+        flex: 1;
+        min-width: 0;
+        padding: 30px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .header-inner {
+        padding: 10px 14px;
+      }
+      .search-wrap {
+        width: 100%;
+      }
+      .main-layout {
+        padding: 12px;
+        gap: 14px;
+      }
+      .sidebar-panel,
+      .lt-panel {
+        padding: 16px;
+        border-radius: 14px;
+      }
+      .lt-title {
+        font-size: 1.22rem;
+      }
+      .lt-body {
+        font-size: 0.94rem;
+      }
+      mjx-container {
+        font-size: 94% !important;
+      }
+    }
+
+    /* ==========================================================================
+       7. TỐI ƯU IN ẤN (@media print) - PHIẾU TÓM TẮT KIẾN THỨC
+       ========================================================================== */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .app-header,
+      .sidebar-panel,
+      .lt-actions,
+      .site-footer,
+      .author-modal-overlay,
+      .toast-box,
+      .btn-toggle-sol {
+        display: none !important;
+      }
+      .main-layout {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+      }
+      .lt-panel {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        border-radius: 0 !important;
+      }
+      .lt-panel::before {
+        display: none !important;
+      }
+      .lt-sol.is-hidden {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body data-grade="lop9">
+
+  <!-- ==================== HEADER STICKY ==================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <!-- Trái: Thương hiệu & Nút mở thông tin tác giả -->
+      <div class="brand-trigger" id="brand-trigger" role="button" tabindex="0" title="Xem thông tin tác giả">
+        <div class="brand-logo" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+            <path d="M9 10h6" />
+            <path d="M12 7v6" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <span class="brand-name">Sổ tay Toán THCS</span>
+            <span class="brand-pill">Lý thuyết 6 – 9</span>
+          </div>
+          <div class="brand-sub">Tổng hợp kiến thức &amp; công thức trọng tâm</div>
+        </div>
+      </div>
+
+      <!-- Phải: Ô tìm kiếm nhanh -->
+      <div class="search-wrap">
+        <div class="search-input-box">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            autocomplete="off"
+            placeholder="Tìm bài học, công thức (VD: Viète, Thalès, cung)..."
+          />
+          <button type="button" id="search-clear" class="search-clear" aria-label="Xóa tìm kiếm">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div id="search-dropdown" class="search-dropdown"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN LAYOUT (2 CỘT) ==================== -->
+  <main class="main-layout">
+
+    <!-- CỘT TRÁI: SIDEBAR ĐIỀU HƯỚNG -->
+    <aside class="sidebar-panel">
+      <div class="ctl-group">
+        <label class="ctl-label">Khối lớp</label>
+        <div class="grade-grid" id="grade-grid" role="group" aria-label="Khối lớp"></div>
+      </div>
+
+      <div class="ctl-group">
+        <label class="ctl-label">Chương</label>
+        <div class="chips" id="chapter-chips" role="group" aria-label="Chương"></div>
+      </div>
+
+      <div class="ctl-group">
+        <label class="ctl-label">Nội dung</label>
+        <div class="bai-list" id="lesson-list" role="radiogroup" aria-label="Nội dung bài học"></div>
+      </div>
+    </aside>
+
+    <!-- CỘT PHẢI: NỘI DUNG LÝ THUYẾT -->
+    <section class="lt-panel" id="lt-panel" aria-live="polite">
+      <div class="lt-head">
+        <div>
+          <div class="lt-eyebrow" id="lt-eyebrow"></div>
+          <h1 class="lt-title" id="lt-title"></h1>
+        </div>
+      </div>
+
+      <div class="lt-body" id="lt-body"></div>
+
+      <div class="lt-actions">
+        <div class="lt-nav">
+          <button type="button" class="lt-btn" id="btn-prev">
+            <i class="fa-solid fa-arrow-left"></i> Bài trước
+          </button>
+          <button type="button" class="lt-btn" id="btn-next">
+            Bài tiếp theo <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+        <div class="lt-tools">
+          <button type="button" class="lt-btn" id="btn-copy-link">
+            <i class="fa-solid fa-link"></i> Sao chép link
+          </button>
+          <button type="button" class="lt-btn lt-btn-primary" id="btn-print">
+            <i class="fa-solid fa-print"></i> In bài học
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    Sổ tay Toán THCS · Chương trình GDPT 2018 (Kết nối tri thức) · Hiển thị công thức bằng MathJax 3 &amp; TikZJax
+  </footer>
+
+  <!-- ==================== POPUP THÔNG TIN TÁC GIẢ ==================== -->
+  <div class="author-modal-overlay" id="author-modal-overlay">
+    <div class="author-modal-box">
+      <button type="button" class="author-modal-close" id="author-modal-close" aria-label="Đóng">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="author-modal-avatar">
+        <i class="fa-solid fa-graduation-cap"></i>
+      </div>
+      <div class="author-modal-name">Tổ Toán — THCS</div>
+      <div class="author-modal-cred">Biên soạn &amp; tổng hợp kiến thức trọng tâm Toán THCS (Lớp 6 – 9) theo chương trình GDPT 2018.</div>
+      <div class="author-modal-stats">
+        <div><b>6 – 9</b><span>Khối lớp</span></div>
+        <div><b id="stat-lessons">36+</b><span>Bài lý thuyết</span></div>
+        <div><b>100%</b><span>Chuẩn LaTeX</span></div>
+      </div>
+      <div class="author-modal-note">
+        Bạn có thể chỉnh sửa trực tiếp tên giáo viên, trường và liên hệ ngay trong mục <code>author-modal-box</code> của file HTML này.
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast thông báo -->
+  <div class="toast-box" id="toast-box">Đã sao chép liên kết!</div>
+
+  <!-- ==================== DỮ LIỆU KIẾN THỨC & LOGIC ==================== -->
+  <script>
+    /**
+     * ============================================================================
+     * HƯỚNG DẪN TỰ MỞ RỘNG DỮ LIỆU KIẾN THỨC (MATH_DATA)
+     * ============================================================================
+     * 1. Cấu trúc phân cấp:
+     *    MATH_DATA (mảng khối lớp) -> chapters (mảng chương) -> lessons (mảng bài học).
+     * 2. Trong thuộc tính `content` của mỗi bài học, bạn viết HTML trực tiếp với các class chuẩn:
+     *    - <h4>1. Tiêu đề mục</h4>
+     *    - <div class="lt-def"><strong>Định nghĩa.</strong> ...</div>
+     *    - <div class="lt-formula"><strong>Công thức.</strong> ...</div>
+     *    - <div class="lt-warn"><strong>Lưu ý.</strong> ...</div>
+     *    - <div class="lt-ex">
+     *        <div class="lt-ex-head">
+     *          <span class="lt-ex-label">Ví dụ 1.</span>
+     *          <button type="button" class="btn-toggle-sol" data-toggle-sol>Ẩn lời giải</button>
+     *        </div>
+     *        <p>Đề bài...</p>
+     *        <div class="lt-sol"><strong>Lời giải.</strong> ...</div>
+     *      </div>
+     *    - <div class="lt-sum"><strong>Ghi nhớ nhanh.</strong> <ul><li>...</li></ul></div>
+     * 3. Macro MathJax hỗ trợ sẵn (nhớ viết 2 dấu gạch chéo \\ trong chuỗi JS):
+     *    - Hệ phương trình: \\heva{ax + by = c \\\\ a'x + b'y = c'}
+     *    - Tuyển (hoặc):    \\hoac{x = a \\\\ x = -a}
+     *    - Cung tròn:       \\wideparen{AB} hoặc \\overparen{AB}
+     * 4. Vẽ hình TikZ: Có thể nhúng trực tiếp <script type="text/tikz"> ... <\/script> vào `content`.
+     * ============================================================================
+     */
+
+    // Hàm tạo nhanh khung Ví dụ kèm nút Ẩn/Hiện lời giải
+    function exBox(title, problemHtml, solutionHtml) {
+      return `
+        <div class="lt-ex">
+          <div class="lt-ex-head">
+            <span class="lt-ex-label"><i class="fa-regular fa-pen-to-square"></i> ${title}</span>
+            <button type="button" class="btn-toggle-sol" data-toggle-sol>
+              <i class="fa-regular fa-eye-slash"></i> <span>Ẩn lời giải</span>
+            </button>
+          </div>
+          <div>${problemHtml}</div>
+          <div class="lt-sol"><strong>Lời giải.</strong> ${solutionHtml}</div>
+        </div>
+      `;
+    }
+
+    const MATH_DATA = [
+      // ========================================================================
+      // LỚP 6
+      // ========================================================================
+      {
+        id: 'lop6',
+        name: 'Lớp 6',
+        chapters: [
+          {
+            id: 'c1',
+            shortName: 'C1 Số tự nhiên',
+            fullName: 'CHƯƠNG 1: TẬP HỢP CÁC SỐ TỰ NHIÊN',
+            lessons: [
+              {
+                id: 'b1',
+                title: '§1. Tập hợp & Lũy thừa',
+                keywords: ['tập hợp', 'phần tử', 'số tự nhiên', 'lũy thừa', 'nhân chia lũy thừa'],
+                content: `
+                  <h4>1. Tập hợp và phần tử</h4>
+                  <div class="lt-def">
+                    <strong>Định nghĩa.</strong> Một tập hợp gồm những đối tượng nhất định gọi là các phần tử. Kí hiệu $x \\in A$ ($x$ thuộc $A$), $y \\notin A$ ($y$ không thuộc $A$). Tập số tự nhiên: $\\mathbb{N} = \\{0; 1; 2; 3; \\dots\\}$, $\\mathbb{N}^* = \\{1; 2; 3; \\dots\\}$.
+                  </div>
+                  <h4>2. Lũy thừa với số mũ tự nhiên</h4>
+                  <div class="lt-formula">
+                    <strong>Công thức (với $a, m, n \\in \\mathbb{N}$).</strong>
+                    <ul>
+                      <li>Định nghĩa: $a^n = \\underbrace{a \\cdot a \\cdots a}_{n \\text{ thừa số}}$ ($n \\neq 0$). Quy ước: $a^1 = a$, $a^0 = 1$ ($a \\neq 0$).</li>
+                      <li>Nhân hai lũy thừa cùng cơ số: $a^m \\cdot a^n = a^{m+n}$.</li>
+                      <li>Chia hai lũy thừa cùng cơ số: $a^m : a^n = a^{m-n}$ ($a \\neq 0, m \\ge n$).</li>
+                    </ul>
+                  </div>
+                  ${exBox(
+                    'Ví dụ.',
+                    '<p>Viết kết quả phép tính sau dưới dạng một lũy thừa: $2^3 \\cdot 2^5 : 2^4$.</p>',
+                    '<p>Ta có $2^3 \\cdot 2^5 : 2^4 = 2^{3+5-4} = 2^4$.</p>'
+                  )}
+                  <div class="lt-sum">
+                    <strong>Ghi nhớ nhanh.</strong>
+                    <ul>
+                      <li>Nhân cùng cơ số $\\Rightarrow$ cộng số mũ; chia cùng cơ số $\\Rightarrow$ trừ số mũ.</li>
+                      <li>Thứ tự thực hiện phép tính: Lũy thừa $\\to$ Nhân, chia $\\to$ Cộng, trừ.</li>
+                    </ul>
+                  </div>
+                `
+              },
+              {
+                id: 'b2',
+                title: '§2. Dấu hiệu chia hết & Số nguyên tố',
+                keywords: ['chia hết', 'dấu hiệu chia hết', 'số nguyên tố', 'hợp số', 'thừa số nguyên tố'],
+                content: `
+                  <h4>1. Dấu hiệu chia hết cho 2, 3, 5, 9</h4>
+                  <div class="lt-formula">
+                    <strong>Tổng hợp dấu hiệu.</strong>
+                    <ul>
+                      <li><strong>Chia hết cho 2:</strong> Chữ số tận cùng là $0; 2; 4; 6; 8$.</li>
+                      <li><strong>Chia hết cho 5:</strong> Chữ số tận cùng là $0$ hoặc $5$.</li>
+                      <li><strong>Chia hết cho 3 (hoặc 9):</strong> Tổng các chữ số chia hết cho $3$ (hoặc $9$).</li>
+                    </ul>
+                  </div>
+                  <h4>2. Số nguyên tố và hợp số</h4>
+                  <div class="lt-def">
+                    <strong>Định nghĩa.</strong> <strong>Số nguyên tố</strong> là số tự nhiên lớn hơn $1$, chỉ có hai ước là $1$ và chính nó. <strong>Hợp số</strong> là số tự nhiên lớn hơn $1$, có nhiều hơn hai ước.
+                  </div>
+                  <div class="lt-warn">
+                    <strong>Lưu ý.</strong> Số $0$ và số $1$ không phải là số nguyên tố, cũng không phải là hợp số. Số $2$ là số nguyên tố chẵn duy nhất.
+                  </div>
+                  ${exBox(
+                    'Ví dụ.',
+                    '<p>Phân tích số $120$ ra thừa số nguyên tố.</p>',
+                    '<p>Ta có $120 = 12 \\cdot 10 = (2^2 \\cdot 3) \\cdot (2 \\cdot 5) = 2^3 \\cdot 3 \\cdot 5$.</p>'
+                  )}
+                `
+              },
+              {
+                id: 'b3',
+                title: '§3. ƯCLN và BCNN',
+                keywords: ['ƯCLN', 'BCNN', 'ước chung lớn nhất', 'bội chung nhỏ nhất', 'nguyên tố cùng nhau'],
+                content: `
+                  <h4>1. Quy tắc tìm ƯCLN và BCNN</h4>
+                  <div class="lt-formula">
+                    <strong>3 bước tìm ƯCLN và BCNN.</strong>
+                    <ul>
+                      <li><strong>Bước 1:</strong> Phân tích mỗi số ra thừa số nguyên tố.</li>
+                      <li><strong>Bước 2:</strong> Chọn thừa số nguyên tố <em>chung</em> (với ƯCLN) hoặc <em>chung và riêng</em> (với BCNN).</li>
+                      <li><strong>Bước 3:</strong> Lập tích các thừa số đã chọn, mỗi thừa số lấy với <em>số mũ nhỏ nhất</em> (ƯCLN) hoặc <em>số mũ lớn nhất</em> (BCNN).</li>
+                    </ul>
+                  </div>
+                  ${exBox(
+                    'Ví dụ.',
+                    '<p>Tìm $\\text{ƯCLN}(24, 36)$ và $\\text{BCNN}(24, 36)$.</p>',
+                    '<p>Phân tích: $24 = 2^3 \\cdot 3$; $36 = 2^2 \\cdot 3^2$.<br>Suy ra $\\text{ƯCLN}(24, 36) = 2^2 \\cdot 3 = 12$ và $\\text{BCNN}(24, 36) = 2^3 \\cdot 3^2 = 72$.</p>'
+                  )}
+                  <div class="lt-sum">
+                    <strong>Ghi nhớ nhanh.</strong>
+                    <ul>
+                      <li>Nếu $\\text{ƯCLN}(a, b) = 1$ thì $a$ và $b$ gọi là hai số nguyên tố cùng nhau.</li>
+                      <li>Liên hệ: $\\text{ƯCLN}(a, b) \\cdot \\text{BCNN}(a, b) = a \\cdot b$.</li>
+                    </ul>
+                  </div>
+                `
+              }
+            ]
+          },
+          {
+            id: 'c2',
+            shortName: 'C2 Số nguyên',
+            fullName: 'CHƯƠNG 2: SỐ NGUYÊN',
+            lessons: [
+              {
+                id: 'b1',
+                title: '§1. Tập hợp số nguyên & Quy tắc dấu ngoặc',
+                keywords: ['số nguyên', 'Z', 'số đối', 'quy tắc dấu ngoặc'],
+                content: `
+                  <h4>1. Tập hợp số nguyên $\\mathbb{Z}$</h4>
+                  <div class="lt-def">
+                    <strong>Định nghĩa.</strong> Tập hợp số nguyên gồm các số nguyên âm, số $0$ và các số nguyên dương: $\\mathbb{Z} = \\{\\dots; -2; -1; 0; 1; 2; \\dots\\}$. Số đối của $a$ là $-a$.
+                  </div>
+                  <h4>2. Quy tắc dấu ngoặc</h4>
+                  <div class="lt-formula">
+                    <strong>Quy tắc.</strong>
+                    <ul>
+                      <li>Trước ngoặc là dấu "$+$": giữ nguyên dấu các số hạng trong ngoặc: $a + (b - c) = a + b - c$.</li>
+                      <li>Trước ngoặc là dấu "$-$": đổi dấu tất cả các số hạng trong ngoặc: $a - (b - c) = a - b + c$.</li>
+                    </ul>
+                  </div>
+                  ${exBox(
+                    'Ví dụ.',
+                    '<p>Tính nhanh: $A = (125 - 47) - (25 - 47)$.</p>',
+                    '<p>$A = 125 - 47 - 25 + 47 = (125 - 25) + (-47 + 47) = 100 + 0 = 100$.</p>'
+                  )}
+                `
+              },
+              {
+                id: 'b2',
+                title: '§2. Nhân, chia hai số nguyên',
+                keywords: ['nhân số nguyên', 'chia số nguyên', 'quy tắc dấu'],
+                content: `
+                  <h4>1. Quy tắc dấu khi nhân và chia số nguyên</h4>
+                  <div class="lt-formula">
+                    <strong>Quy tắc dấu.</strong>
+                    <ul>
+                      <li><strong>Cùng dấu</strong> cho kết quả dương: $(+) \\cdot (+) = (+)$; $\\quad (-) \\cdot (-) = (+)$.</li>
+                      <li><strong>Khác dấu</strong> cho kết quả âm: $(+) \\cdot (-) = (-)$; $\\quad (-) \\cdot (+) = (-)$.</li>
+                    </ul>
+                  </div>
+                  <div class="lt-warn">
+                    <strong>Lưu ý.</strong> Trong một tích nhiều thừa số khác $0$, nếu số thừa số âm là <em>chẵn</em> thì tích dương; nếu số thừa số âm là <em>lẻ</em> thì tích âm.
+                  </div>
+                `
+              }
+            ]
+          },
+          {
+            id: 'c3',
+            shortName: 'C3 Phân số',
+            fullName: 'CHƯƠNG 3: PHÂN SỐ',
+            lessons: [
+              {
+                id: 'b1',
+                title: '§1. Tính chất cơ bản & Phép tính phân số',
+                keywords: ['phân số', 'rút gọn', 'quy đồng', 'nghịch đảo'],
+                content: `
+                  <h4>1. Tính chất cơ bản của phân số</h4>
+                  <div class="lt-formula">
+                    <strong>Tính chất (với $a, b, m, n \\in \\mathbb{Z}, b \\neq 0$).</strong>
+                    <ul>
+                      <li>$\\dfrac{a}{b} = \\dfrac{a \\cdot m}{b \\cdot m}$ ($m \\neq 0$).</li>
+                      <li>$\\dfrac{a}{b} = \\dfrac{a : n}{b : n}$ ($n$ là ước chung của $a$ và $b$).</li>
+                    </ul>
+                  </div>
+                  <h4>2. Các phép tính phân số</h4>
+                  <div class="lt-formula">
+                    <strong>Công thức.</strong>
+                    <ul>
+                      <li>Cộng/trừ cùng mẫu: $\\dfrac{a}{m} \\pm \\dfrac{b}{m} = \\dfrac{a \\pm b}{m}$.</li>
+                      <li>Nhân phân số: $\\dfrac{a}{b} \\cdot \\dfrac{c}{d} = \\dfrac{a \\cdot c}{b \\cdot d}$.</li>
+                      <li>Chia phân số: $\\dfrac{a}{b} : \\dfrac{c}{d} = \\dfrac{a}{b} \\cdot \\dfrac{d}{c}$ ($c \\neq 0$).</li>
+                    </ul>
+                  </div>
+                `
+              },
+              {
+                id: 'b2',
+                title: '§2. Hai bài toán về phân số',
+                keywords: ['giá trị phân số của một số', 'tìm một số biết giá trị phân số'],
+                content: `
+                  <h4>1. Hai bài toán cơ bản về phân số</h4>
+                  <div class="lt-formula">
+                    <strong>Quy tắc.</strong>
+                    <ul>
+                      <li><strong>Bài toán 1:</strong> Muốn tìm $\\dfrac{m}{n}$ của số $a$ cho trước, ta tính $a \\cdot \\dfrac{m}{n}$.</li>
+                      <li><strong>Bài toán 2:</strong> Muốn tìm một số biết $\\dfrac{m}{n}$ của số đó bằng $b$, ta tính $b : \\dfrac{m}{n}$.</li>
+                    </ul>
+                  </div>
+                  ${exBox(
+                    'Ví dụ.',
+                    '<p>Biết $\\dfrac{2}{5}$ số học sinh của lớp 6A là $16$ bạn. Hỏi lớp 6A có bao nhiêu học sinh?</p>',
+                    '<p>Số học sinh lớp 6A là: $16 : \\dfrac{2}{5} = 16 \\cdot \\dfrac{5}{2} = 40$ (học sinh).</p>'
+                  )}
+                `
+              }
+            ]
+          },
+          {
+            id: 'c4',
+            shortName: 'C4 Hình học phẳng',
+            fullName: 'CHƯƠNG 4: HÌNH HỌC TRỰC QUAN & HÌNH HỌC PHẲNG',
+            lessons: [
+              {
+                id: 'b1',
+                title: '§1. Chu vi và diện tích các hình phẳng',
+                keywords: ['chu vi', 'diện tích', 'hình vuông', 'hình chữ nhật', 'hình thoi', 'hình thang'],
+                content: `
+                  <h4>1. Công thức chu vi và diện tích</h4>
+                  <div class="lt-table-wrap">
+                    <table>
+                      <thead>
+                        <tr><th>Hình</th><th>Chu vi ($C$)</th><th>Diện tích ($S$)</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><td>Hình vuông (cạnh $a$)</td><td>$4a$</td><td>$a^2$</td></tr>
+                        <tr><td>Hình chữ nhật (kích thước $a, b$)</td><td>$2(a+b)$</td><td>$a \\cdot b$</td></tr>
+                        <tr><td>Hình bình hành (đáy $a$, cạnh $b$, cao $h$)</td><td>$2(a+b)$</td><td>$a \\cdot h$</td></tr>
+                        <tr><td>Hình thoi (cạnh $a$, hai đường chéo $m, n$)</td><td>$4a$</td><td>$\\dfrac{1}{2}m \\cdot n$</td></tr>
+                        <tr><td>Hình thang (đáy $a, b$, cao $h$)</td><td>Tổng 4 cạnh</td><td>$\\dfrac{(a+b) \\cdot h}{2}$</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                `
+              },
+              {
+                id: 'b2',
+                title: '§2. Điểm, đường thẳng, đoạn thẳng, góc',
+                keywords: ['trung điểm', 'đoạn thẳng', 'góc nhọn', 'góc vuông', 'góc tù', 'góc bẹt'],
+                content: `
+                  <h4>1. Trung điểm của đoạn thẳng</h4>
+                  <div class="lt-def">
+                    <strong>Định nghĩa.</strong> Điểm $M$ là <strong>trung điểm</strong> của đoạn thẳng $AB$ nếu $M$ nằm giữa $A, B$ và $MA = MB = \\dfrac{AB}{2}$.
+                  </div>
+                  <h4>2. Phân loại góc theo số đo</h4>
+                  <div class="lt-formula">
+                    <strong>Các loại góc cơ bản.</strong>
+                    <ul>
+                      <li>Góc nhọn: $0^\\circ < \\alpha < 90^\\circ$.</li>
+                      <li>Góc vuông: $\\alpha = 90^\\circ$.</li>
+                      <li>Góc tù: $90^\\circ < \\alpha < 180^\\circ$.</li>
+                      <li>Góc bẹt: $\\alpha = 180^\\circ$.</li>
+                    </ul>
+                  </div>
+                `
+              }
+            ]
+          }
+        ]
+      },
+
+      // ========================================================================
+      // LỚP 7
+      // ========================================================================
+      {
+        id: 'lop7',
+        name: 'Lớp 7',
+        chapters: [
+          {
+            id: 'c1',
+            shortName: 'C1 Số hữu tỉ & Số thực',
+            fullName: 'CHƯƠNG 1: SỐ HỮU TỈ VÀ SỐ THỰC',
+            lessons: [
+              {
+                id: 'b1',
+                title: '§1. Tập hợp số hữu tỉ & Lũy thừa',
+                keywords: ['số hữu tỉ', 'Q', 'lũy thừa', 'lũy thừa của lũy thừa'],
+                content: `
+                  <h4>1. Số hữu tỉ</h4>
+                  <div class="lt-def">
+                    <strong>Định nghĩa.</strong> Số hữu tỉ là số viết được dưới dạng phân số $\\dfrac{a}{b}$ với $a, b \\in \\mathbb{Z}, b \\neq 0$. Tập hợp số hữu tỉ kí hiệu là $\\mathbb{Q}$.
+                  </div>
+                  <h4>2. Các công thức lũy thừa</h4>
+                  <div class="lt-formula">
+                    <strong>Công thức ($x, y \\in \\mathbb{Q}; m, n \\in \\mathbb{N}$).</strong>
+                    <ul>
+                      <li>$x^m \\cdot x^n = x^{m+n}$; $\\quad x^m : x^n = x^{m-n}$ ($x \\neq 0, m \\ge n$).</li>
+                      <li>$(x^m)^n = x^{m \\cdot n}$.</li>
+                      <li>$(x \\cdot y)^n = x^n \\cdot y^n$; $\\quad \\left(\\dfrac{x}{y}\\right)^n = \\dfrac{x^n}{y^n}$ ($y \\neq 0$).</li>
+                    </ul>
+                  </div>
+                `
+              },
+              {
+                id: 'b2',
+                title: '§2. Số vô tỉ, Căn bậc hai & Giá trị tuyệt đối',
+                keywords: ['số vô tỉ', 'căn bậc hai', 'giá trị tuyệt đối', 'trị tuyệt đối'],
+                content: `
+                  <h4>1. Căn bậc hai số học</h4>
+                  <div class="lt-def">
+                    <strong>Định nghĩa.</strong> Căn bậc hai số học của số $a$ không âm là số $x$ không âm sao cho $x^2 = a$:
+                    $$x = \\sqrt{a} \\iff \\heva{x &\\ge 0 \\\\ x^2 &= a}$$
+                  </div>
+                  <h4>2. Giá trị tuyệt đối của số thực</h4>
+                  <div class="lt-formula">
+                    <strong>Công thức.</strong>
+                    $$|x| = \\heva{x & \\text{nếu } x \\ge 0 \\\\ -x & \\text{nếu } x < 0}$$
+                    Với $a > 0$, ta có: $|x| = a \\iff \\hoac{x &= a \\\\ x &= -a}$.
+                  </div>
+                  ${exBox(
+                    'Ví dụ.',
+                    '<p>Tìm $x$, biết $|2x - 1| = 5$.</p>',
+                    '<p>Ta có: $$|2x - 1| = 5 \\iff \\hoac{2x - 1 &= 5 \\\\ 2x - 1 &= -5} \\iff \\hoac{2x &= 6 \\\\ 2x &= -4} \\iff \\hoac{x &= 3 \\\\ x &= -2.}$$ Vậy $x \\in \\{3; -2\\}$.</p>'
+                  )}
+                `
+              }
+            ]
+          },
+          {
+            id: 'c2',
+            shortName: 'C2 Tỉ lệ thức',
+            fullName: 'CHƯƠNG 2: TỈ LỆ THỨC VÀ ĐẠI LƯỢNG TỈ LỆ',
+            lessons: [
+              {
+                id: 'b1',
+                title: '§1. Tỉ lệ thức & Tính chất dãy tỉ số bằng nhau',
+                keywords: ['tỉ lệ thức', 'dãy tỉ số bằng nhau'],
+                content: `
+                  <h4>1. Tỉ lệ thức</h4>
+                  <div class="lt-def">
+                    <strong>Định nghĩa.</strong> Tỉ lệ thức là đẳng thức của hai tỉ số: $\\dfrac{a}{b} = \\dfrac{c}{d}$ ($b, d \\neq 0$). Khi đó $a \\cdot d = b \\cdot c$.
+                  </div>
+                  <h4>2. Tính chất của dãy tỉ số bằng nhau</h4>
+                  <div class="lt-formula">
+                    <strong>Công thức (giả thiết các tỉ số đều có nghĩa).</strong>
+                    $$\\dfrac{a}{b} = \\dfrac{c}{d} = \\dfrac{a + c}{b + d} = \\dfrac{a - c}{b - d}$$
+                    Mở rộng: $\\dfrac{a}{b} = \\dfrac{c}{d} = \\dfrac{e}{f} = \\dfrac{a + c + e}{b + d + f} = \\dfrac{a - c + e}{b - d + f}$.
+                  </div>
+                `
+              },
+              {
+                id: 'b2',
+                title: '§2. Đại lượng tỉ lệ thuận, tỉ lệ nghịch',
+                keywords: ['tỉ lệ thuận', 'tỉ lệ nghịch', 'hệ số tỉ lệ'],
+                content: `
+                  <h4>1. So sánh tỉ lệ thuận và tỉ lệ nghịch</h4>
+                  <div class="lt-formula">
+                    <strong>Công thức (với hệ số tỉ lệ $k \\neq 0$).</strong>
+                    <ul>
+                      <li><strong>Tỉ lệ thuận:</strong> $y = k \\cdot x$. Tính chất: $\\dfrac{y_1}{x_1} = \\dfrac{y_2}{x_2} = k$.</li>
+                      <li><strong>Tỉ lệ nghịch:</strong> $y = \\dfrac{k}{x}$ hay $x \\cdot y = k$. Tính chất: $x_1 y_1 = x_2 y_2 = k$.</li>
+                    </ul>
+                  </div>
+                `
+              }
+            ]
+          },
+          {
+            id: 'c3',
+            shortName: 'C3 Góc & Song song',
+            fullName: 'CHƯƠNG 3: GÓC VÀ ĐƯỜNG THẲNG SONG SONG',
+            lessons: [
+              {
+                id: 'b1',
+                title: '§1. Góc kề bù, đối đỉnh & Tia phân giác',
+                keywords: ['kề bù', 'đối đỉnh', 'tia phân giác'],
+                content: `
+                  <h4>1. Các góc ở vị trí đặc biệt</h4>
+                  <div class="lt-formula">
+                    <strong>Tính chất.</strong>
+                    <ul>
+                      <li>Hai góc <strong>kề bù</strong> có tổng số đo bằng $180^\\circ$.</li>
+                      <li>Hai góc <strong>đối đỉnh</strong> thì bằng nhau.</li>
+                      <li>Nếu $Oz$ là <strong>tia phân giác</strong> của $\\widehat{xOy}$ thì $\\widehat{xOz} = \\widehat{zOy} = \\dfrac{1}{2}\\widehat{xOy}$.</li>
+                    </ul>
+                  </div>
+                `
+              },
+              {
+                id: 'b2',
+                title: '§2. Dấu hiệu nhận biết hai đường thẳng song song',
+                keywords: ['song song', 'so le trong', 'đồng vị', 'Euclid'],
+                content: `
+                  <h4>1. Dấu hiệu nhận biết & Tiên đề Euclid</h4>
+                  <div class="lt-def">
+                    <strong>Dấu hiệu nhận biết.</strong> Nếu đường thẳng $c$ cắt hai đường thẳng $a, b$ và tạo thành một cặp góc <strong>so le trong bằng nhau</strong> hoặc một cặp góc <strong>đồng vị bằng nhau</strong> thì $a \\parallel b$.
+                  </div>
+                  <div class="lt-warn">
+                    <strong>Tiên đề Euclid.</strong> Qua một điểm ở ngoài một đường thẳng, chỉ có <em>một</em> đường thẳng song song với đường thẳng đó.
+                  </div>
+                `
+              }
+            ]
+          },
+          {
+            id: 'c4',
+            shortName: 'C4 Tam giác bằng nhau',
+            fullName: 'CHƯƠNG 4: TAM GIÁC BẰNG NHAU',
+            lessons: [
+              {
+                id: 'b1',
+                title: '§1. Tổng ba góc & Các trường hợp bằng nhau của tam giác',
+                keywords: ['tổng ba góc', 'c.c.c', 'c.g.c', 'g.c.g', 'tam giác bằng nhau'],
+                content: `
+                  <h4>1. Tổng ba góc trong tam giác</h4>
+                  <div class="lt-def">
+                    <strong>Định lí.</strong> Trong $\\triangle ABC$, ta luôn có $\\widehat{A} + \\widehat{B} + \\widehat{C} = 180^\\circ$. Góc ngoài của tam giác bằng tổng hai góc trong không kề với nó.
+                  </div>
+                  <h4>2. Ba trường hợp bằng nhau của tam giác thường</h4>
+                  <div class="lt-formula">
+                    <strong>Các trường hợp.</strong>
+                    <ul>
+                      <li><strong>Cạnh – Cạnh – Cạnh (c.c.c)</strong></li>
+                      <li><strong>Cạnh – Góc – Cạnh (c.g.c)</strong> (góc phải xen giữa hai cạnh)</li>
+                      <li><strong>Góc – Cạnh – Góc (g.c.g)</strong> (hai góc phải kề cạnh)</li>
+                    </ul>
+                  </div>
+                `
+              },
+              {
+                id: 'b2',
+                title: '§2. Tam giác cân & Đường trung trực',
+                keywords: ['tam giác cân', 'tam giác đều', 'đường trung trực'],
+                content: `
+                  <h4>1. Tam giác cân và tam giác đều</h4>
+                  <div class="lt-formula">
+                    <strong>Tính chất.</strong>
+                    <ul>
+                      <li><strong>Tam giác cân</strong> có hai cạnh bên bằng nhau và hai góc ở đáy bằng nhau.</li>
+                      <li><strong>Tam giác đều</strong> có 3 cạnh bằng nhau và 3 góc đều bằng $60^\\circ$.</li>
+                    </ul>
+                  </div>
+                  <h4>2. Đường trung trực của đoạn thẳng</h4>
+                  <div class="lt-def">
+                    <strong>Định lí.</strong> Điểm nằm trên đường trung trực của một đoạn thẳng thì <strong>cách đều</strong> hai mút của đoạn thẳng đó (và ngược lại).
+                  </div>
+                `
+              }
+            ]
+          }
+        ]
+      },
+
+      // ========================================================================
+      // LỚP 8
+      // ========================================================================
+      {
+        id: 'lop8',
+        name: 'Lớp 8',
+        chapters: [
+          {
+            id: 'c1',
+            shortName: 'C1 Đa thức & HĐT',
+            fullName: 'CHƯƠNG 1: ĐA THỨC VÀ HẰNG ĐẲNG THỨC ĐÁNG NHỚ',
+            lessons: [
+              {
+                id: 'b1',
+                title: '§1. Bảy hằng đẳng thức đáng nhớ',
+                keywords: ['hằng đẳng thức', 'bình phương', 'lập phương', 'hiệu hai bình phương'],
+                content: `
+                  <h4>1. Bảy hằng đẳng thức đáng nhớ</h4>
+                  <div class="lt-formula">
+                    <strong>Công thức (với $A, B$ là các biểu thức tùy ý).</strong>
+                    <ol>
+                      <li>$(A + B)^2 = A^2 + 2AB + B^2$</li>
+                      <li>$(A - B)^2 = A^2 - 2AB + B^2$</li>
+                      <li>$A^2 - B^2 = (A - B)(A + B)$</li>
+                      <li>$(A + B)^3 = A^3 + 3A^2B + 3AB^2 + B^3$</li>
+                      <li>$(A - B)^3 = A^3 - 3A^2B + 3AB^2 - B^3$</li>
+                      <li>$A^3 + B^3 = (A + B)(A^2 - AB + B^2)$</li>
+                      <li>$A^3 - B^3 = (A - B)(A^2 + AB + B^2)$</li>
+                    </ol>
+                  </div>
+                  ${exBox(
+                    'Ví dụ.',
+                    '<p>Tính nhanh giá trị biểu thức $P = 99^2 - 1^2$.</p>',
+                    '<p>Áp dụng hằng đẳng thức hiệu hai bình phương: $P = (99 - 1)(99 + 1) = 98 \\cdot 100 = 9800$.</p>'
+                  )}
+                `
+              },
+              {
+                id: 'b2',
+                title: '§2. Phân tích đa thức thành nhân tử',
+                keywords: ['phân tích đa thức thành nhân tử', 'đặt nhân tử chung', 'nhóm hạng tử'],
+                content: `
+                  <h4>1. Các phương pháp cơ bản</h4>
+                  <div class="lt-formula">
+                    <strong>Ba phương pháp thường dùng.</strong>
+                    <ul>
+                      <li><strong>Đặt nhân tử chung:</strong> $AB + AC = A(B + C)$.</li>
+                      <li><strong>Sử dụng hằng đẳng thức:</strong> Đưa về dạng tích theo 7 hằng đẳng thức.</li>
+                      <li><strong>Nhóm hạng tử:</strong> Nhóm hợp lí để làm xuất hiện nhân tử chung.</li>
+                    </ul>
+                  </div>
+                  ${exBox(
+                    'Ví dụ.',
+                    '<p>Phân tích đa thức $x^2 - y^2 + 2x - 2y$ thành nhân tử.</p>',
+                    '<p>$x^2 - y^2 + 2x - 2y = (x - y)(x + y) + 2(x - y) = (x - y)(x + y + 2)$.</p>'
+                  )}
+                `
+              }
+            ]
+          },
+          {
+            id: 'c2',
+            shortName: 'C2 Phân thức đại số',
+            fullName: 'CHƯƠNG 2: PHÂN THỨC ĐẠI SỐ',
+            lessons: [
+              {
+                id: 'b1',
+                title: '§1. Tính chất cơ bản & Phép tính phân thức',
+                keywords: ['phân thức đại số', 'điều kiện xác định', 'rút gọn phân thức'],
+                content: `
+                  <h4>1. Điều kiện xác định và tính chất cơ bản</h4>
+                  <div class="lt-def">
+                    <strong>Định nghĩa.</strong> Phân thức đại số có dạng $\\dfrac{A}{B}$ (với $A, B$ là các đa thức, $B \\neq 0$). Điều kiện xác định của phân thức là $B \\neq 0$.
+                  </div>
+                  <div class="lt-formula">
+                    <strong>Các phép toán cơ bản.</strong>
+                    <ul>
+                      <li>Quy tắc đổi dấu: $\\dfrac{A}{B} = \\dfrac{-A}{-B}$.</li>
+                      <li>Nhân phân thức: $\\dfrac{A}{B} \\cdot \\dfrac{C}{D} = \\dfrac{A \\cdot C}{B \\cdot D}$.</li>
+                      <li>Chia phân thức: $\\dfrac{A}{B} : \\dfrac{C}{D} = \\dfrac{A}{B} \\cdot \\dfrac{D}{C}$ ($C \\neq 0$).</li>
+                    </ul>
+                  </div>
+                `
+              }
+            ]
+          },
+          {
+            id: 'c3',
+            shortName: 'C3 Tứ giác & Thalès',
+            fullName: 'CHƯƠNG 3: TỨ GIÁC VÀ ĐỊNH LÍ THALÈS',
+            lessons: [
+              {
+                id: 'b1',
+                title: '§1. Các loại tứ giác đặc biệt',
+                keywords: ['tứ giác', 'hình bình hành', 'hình chữ nhật', 'hình thoi', 'hình vuông', 'dấu hiệu nhận biết'],
+                content: `
+                  <h4>1. Bảng tổng hợp tính chất & dấu hiệu nhận biết</h4>
+                  <div class="lt-table-wrap">
+                    <table>
+                      <thead>
+                        <tr><th>Loại tứ giác</th><th>Tính chất đường chéo</th><th>Dấu hiệu nhận biết tiêu biểu</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td><strong>Hình bình hành</strong></td>
+                          <td class="text-left">Cắt nhau tại trung điểm mỗi đường.</td>
+                          <td class="text-left">Các cạnh đối song song (hoặc 1 cặp cạnh đối vừa song song vừa bằng nhau).</td>
+                        </tr>
+                        <tr>
+                          <td><strong>Hình chữ nhật</strong></td>
+                          <td class="text-left">Bằng nhau và cắt nhau tại trung điểm mỗi đường.</td>
+                          <td class="text-left">Tứ giác có 3 góc vuông; hoặc hình bình hành có 1 góc vuông (hoặc 2 đường chéo bằng nhau).</td>
+                        </tr>
+                        <tr>
+                          <td><strong>Hình thoi</strong></td>
+                          <td class="text-left">Vuông góc tại trung điểm mỗi đường và là phân giác các góc.</td>
+                          <td class="text-left">Tứ giác có 4 cạnh bằng nhau; hoặc hình bình hành có 2 cạnh kề bằng nhau (hoặc 2 đường chéo vuông góc).</td>
+                        </tr>
+                        <tr>
+                          <td><strong>Hình vuông</strong></td>
+                          <td class="text-left">Bằng nhau, vuông góc tại trung điểm mỗi đường và là phân giác các góc.</td>
+                          <td class="text-left">Hình chữ nhật có 2 cạnh kề bằng nhau (hoặc 2 đường chéo vuông góc).</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                `
+              },
+              {
+                id: 'b2',
+                title: '§2. Định lí Thalès & Đường trung bình tam giác',
+                keywords: ['Thalès', 'Ta-lét', 'đường trung bình', 'đoạn thẳng tỉ lệ'],
+                content: `
+                  <h4>1. Định lí Thalès trong tam giác</h4>
+                  <div class="lt-def">
+                    <strong>Định lí Thalès.</strong> Nếu một đường thẳng song song với một cạnh của tam giác và cắt hai cạnh còn lại thì nó định ra trên hai cạnh đó những đoạn thẳng tương ứng tỉ lệ.
+                  </div>
+                  <div class="lt-formula">
+                    <strong>Hệ thức (trong $\\triangle ABC$ có $MN \\parallel BC, M \\in AB, N \\in AC$).</strong>
+                    $$\\dfrac{AM}{AB} = \\dfrac{AN}{AC}; \\qquad \\dfrac{AM}{MB} = \\dfrac{AN}{NC}; \\qquad \\text{Hệ quả: } \\dfrac{AM}{AB} = \\dfrac{AN}{AC} = \\dfrac{MN}{BC}.$$
+                  </div>
+                  <h4>2. Đường trung bình của tam giác</h4>
+                  <div class="lt-def">
+                    <strong>Định lí.</strong> Đường trung bình của tam giác song song với cạnh thứ ba và bằng nửa cạnh ấy.
+                  </div>
+                `
+              }
+            ]
+          },
+          {
+            id: 'c4',
+            shortName: 'C4 Hàm số & PT bậc nhất',
+            fullName: 'CHƯƠNG 4: HÀM SỐ VÀ PHƯƠNG TRÌNH BẬC NHẤT',
+            lessons: [
+              {
+                id: 'b1',
+                title: '§1. Phương trình bậc nhất một ẩn',
+                keywords: ['phương trình bậc nhất', 'ax + b = 0'],
+                content: `
+                  <h4>1. Dạng tổng quát và cách giải</h4>
+                  <div class="lt-def">
+                    <strong>Định nghĩa.</strong> Phương trình bậc nhất một ẩn có dạng $ax + b = 0$ ($a \\neq 0$).
+                  </div>
+                  <div class="lt-formula">
+                    <strong>Nghiệm duy nhất.</strong> $ax + b = 0 \\iff ax = -b \\iff x = -\\dfrac{b}{a}$.
+                  </div>
+                `
+              },
+              {
+                id: 'b2',
+                title: '§2. Hàm số bậc nhất $y = ax + b$',
+                keywords: ['hàm số bậc nhất', 'hệ số góc', 'song song', 'cắt nhau'],
+                content: `
+                  <h4>1. Vị trí tương đối của hai đường thẳng</h4>
+                  <div class="lt-formula">
+                    <strong>Cho $(d): y = ax + b$ và $(d'): y = a'x + b'$ ($a, a' \\neq 0$).</strong>
+                    <ul>
+                      <li>$(d) \\parallel (d') \\iff \\heva{a &= a' \\\\ b &\\neq b'}$</li>
+                      <li>$(d) \\equiv (d') \\iff \\heva{a &= a' \\\\ b &= b'}$</li>
+                      <li>$(d)$ cắt $(d') \\iff a \\neq a'$</li>
+                    </ul>
+                  </div>
+                `
+              }
+            ]
+          }
+        ]
+      },
+
+      // ========================================================================
+      // LỚP 9
+      // ========================================================================
+      {
+        id: 'lop9',
+        name: 'Lớp 9',
+        chapters: [
+          {
+            id: 'c1',
+            shortName: 'C1 Hệ phương trình',
+            fullName: 'CHƯƠNG 1: PHƯƠNG TRÌNH VÀ HỆ HAI PHƯƠNG TRÌNH BẬC NHẤT HAI ẨN',
+            lessons: [
+              {
+                id: 'b1',
+                title: '§1. Phương trình bậc nhất hai ẩn',
+                keywords: ['phương trình bậc nhất hai ẩn', 'ax + by = c', 'nghiệm'],
+                content: `
+                  <h4>1. Khái niệm phương trình bậc nhất hai ẩn</h4>
+                  <div class="lt-def">
+                    <strong>Định nghĩa.</strong> Phương trình bậc nhất hai ẩn $x$ và $y$ là hệ thức có dạng
+                    $$ax + by = c$$
+                    trong đó $a, b, c$ là các số đã biết ($a \\neq 0$ hoặc $b \\neq 0$). Cặp số $(x_0; y_0)$ thỏa mãn $ax_0 + by_0 = c$ gọi là một nghiệm của phương trình.
+                  </div>
+                `
+              },
+              {
+                id: 'b2',
+                title: '§2. Giải hệ phương trình bậc nhất hai ẩn',
+                keywords: ['hệ phương trình', 'phương pháp thế', 'phương pháp cộng đại số', 'heva'],
+                content: `
+                  <h4>1. Dạng tổng quát của hệ phương trình</h4>
+                  <div class="lt-def">
+                    <strong>Định nghĩa.</strong> Hệ hai phương trình bậc nhất hai ẩn có dạng:
+                    $$\\heva{ax + by &= c \\\\ a'x + b'y &= c'}$$
+                    Cặp số $(x_0; y_0)$ là nghiệm của hệ nếu nó đồng thời là nghiệm của cả hai phương trình.
+                  </div>
+
+                  <h4>2. Hai phương pháp giải cơ bản</h4>
+                  <div class="lt-formula">
+                    <strong>Phương pháp giải.</strong>
+                    <ul>
+                      <li><strong>Phương pháp thế:</strong> Từ một phương trình, biểu diễn một ẩn theo ẩn kia rồi thế vào phương trình còn lại để được phương trình bậc nhất một ẩn.</li>
+                      <li><strong>Phương pháp cộng đại số:</strong> Nhân hai vế của mỗi phương trình với số thích hợp (nếu cần) để hệ số của cùng một ẩn bằng nhau hoặc đối nhau, sau đó cộng hoặc trừ từng vế để khử ẩn đó.</li>
+                    </ul>
+                  </div>
+
+                  <div class="lt-warn">
+                    <strong>Lưu ý.</strong> Khi phương trình một ẩn thu được có dạng $0x = 0$ thì hệ có <em>vô số nghiệm</em>; nếu có dạng $0x = m$ ($m \\neq 0$) thì hệ <em>vô nghiệm</em>.
+                  </div>
+
+                  ${exBox(
+                    'Ví dụ.',
+                    '<p>Giải hệ phương trình: $$\\heva{2x + y &= 5 \\\\ 3x - y &= 5}$$</p>',
+                    '<p>Cộng từng vế hai phương trình của hệ, ta được: $$5x = 10 \\iff x = 2.$$ Thay $x = 2$ vào phương trình thứ nhất: $2 \\cdot 2 + y = 5 \\iff y = 1$.<br>Vậy hệ phương trình có nghiệm duy nhất $(x; y) = (2; 1)$.</p>'
+                  )}
+
+                  <div class="lt-sum">
+                    <strong>Ghi nhớ nhanh.</strong>
+                    <ul>
+                      <li>Ưu tiên dùng <strong>phương pháp thế</strong> khi có ẩn mang hệ số $1$ hoặc $-1$.</li>
+                      <li>Ưu tiên dùng <strong>cộng đại số</strong> khi hệ số của một ẩn đã đối nhau hoặc bằng nhau.</li>
+                    </ul>
+                  </div>
+                `
+              }
+            ]
+          },
+          {
+            id: 'c2',
+            shortName: 'C2 BPT & Căn thức',
+            fullName: 'CHƯƠNG 2: BẤT ĐẲNG THỨC VÀ CĂN THỨC BẬC HAI',
+            lessons: [
+              {
+                id: 'b1',
+                title: '§1. Bất phương trình bậc nhất một ẩn',
+                keywords: ['bất phương trình', 'bất đẳng thức', 'đổi chiều'],
+                content: `
+                  <h4>1. Quy tắc biến đổi bất phương trình</h4>
+                  <div class="lt-formula">
+                    <strong>Hai quy tắc cơ bản.</strong>
+                    <ul>
+                      <li><strong>Quy tắc chuyển vế:</strong> Khi chuyển một hạng tử từ vế này sang vế kia, ta phải đổi dấu hạng tử đó.</li>
+                      <li><strong>Quy tắc nhân/chia với một số:</strong> Nhân (chia) hai vế với số <em>dương</em> thì giữ nguyên chiều; nhân (chia) với số <em>âm</em> thì phải <strong>đổi chiều</strong> bất phương trình.</li>
+                    </ul>
+                  </div>
+                `
+              },
+              {
+                id: 'b2',
+                title: '§2. Căn bậc hai & Hằng đẳng thức $\\sqrt{A^2} = |A|$',
+                keywords: ['căn bậc hai', 'điều kiện xác định', 'hằng đẳng thức căn'],
+                content: `
+                  <h4>1. Điều kiện xác định và hằng đẳng thức căn</h4>
+                  <div class="lt-def">
+                    <strong>Điều kiện xác định.</strong> Căn thức $\\sqrt{A}$ xác định (có nghĩa) khi và chỉ khi $A \\ge 0$.
+                  </div>
+                  <div class="lt-formula">
+                    <strong>Hằng đẳng thức.</strong> Với mọi biểu thức $A$, ta có:
+                    $$\\sqrt{A^2} = |A| = \\heva{A & \\text{nếu } A \\ge 0 \\\\ -A & \\text{nếu } A < 0}$$
+                  </div>
+                  ${exBox(
+                    'Ví dụ.',
+                    '<p>Rút gọn biểu thức $M = \\sqrt{(2 - \\sqrt{5})^2}$.</p>',
+                    '<p>Ta có $M = |2 - \\sqrt{5}| = \\sqrt{5} - 2$ (vì $2 = \\sqrt{4} < \\sqrt{5}$ nên $2 - \\sqrt{5} < 0$).</p>'
+                  )}
+                `
+              },
+              {
+                id: 'b3',
+                title: '§3. Các phép biến đổi căn thức bậc hai',
+                keywords: ['biến đổi căn thức', 'trục căn thức ở mẫu', 'khai phương'],
+                content: `
+                  <h4>1. Tổng hợp công thức biến đổi căn thức</h4>
+                  <div class="lt-formula">
+                    <strong>Công thức (với các biểu thức đều có nghĩa).</strong>
+                    <ul>
+                      <li>Khai phương một tích: $\\sqrt{A \\cdot B} = \\sqrt{A} \\cdot \\sqrt{B}$ ($A \\ge 0, B \\ge 0$).</li>
+                      <li>Khai phương một thương: $\\sqrt{\\dfrac{A}{B}} = \\dfrac{\\sqrt{A}}{\\sqrt{B}}$ ($A \\ge 0, B > 0$).</li>
+                      <li>Đưa thừa số ra ngoài dấu căn: $\\sqrt{A^2 B} = |A|\\sqrt{B}$ ($B \\ge 0$).</li>
+                      <li>Trục căn thức ở mẫu: $\\dfrac{A}{\\sqrt{B}} = \\dfrac{A\\sqrt{B}}{B}$ ($B > 0$); $\\quad \\dfrac{C}{\\sqrt{A} \\pm \\sqrt{B}} = \\dfrac{C(\\sqrt{A} \\mp \\sqrt{B})}{A - B}$.</li>
+                    </ul>
+                  </div>
+                `
+              }
+            ]
+          },
+          {
+            id: 'c3',
+            shortName: 'C3 Hệ thức lượng',
+            fullName: 'CHƯƠNG 3: HỆ THỨC LƯỢNG TRONG TAM GIÁC VUÔNG',
+            lessons: [
+              {
+                id: 'b1',
+                title: '§1. Tỉ số lượng giác của góc nhọn',
+                keywords: ['sin', 'cos', 'tan', 'cot', 'tỉ số lượng giác', 'bảng giá trị lượng giác'],
+                content: `
+                  <h4>1. Định nghĩa tỉ số lượng giác</h4>
+                  <div class="lt-formula">
+                    <strong>Trong tam giác vuông có góc nhọn $\\alpha$.</strong>
+                    $$\\sin \\alpha = \\dfrac{\\text{Đối}}{\\text{Huyền}}, \\quad \\cos \\alpha = \\dfrac{\\text{Kề}}{\\text{Huyền}}, \\quad \\tan \\alpha = \\dfrac{\\text{Đối}}{\\text{Kề}}, \\quad \\cot \\alpha = \\dfrac{\\text{Kề}}{\\text{Đối}}.$$
+                  </div>
+                  <h4>2. Bảng giá trị lượng giác của các góc đặc biệt</h4>
+                  <div class="lt-table-wrap">
+                    <table>
+                      <thead>
+                        <tr><th>Góc $\\alpha$</th><th>$30^\\circ$</th><th>$45^\\circ$</th><th>$60^\\circ$</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><td>$\\sin \\alpha$</td><td>$\\dfrac{1}{2}$</td><td>$\\dfrac{\\sqrt{2}}{2}$</td><td>$\\dfrac{\\sqrt{3}}{2}$</td></tr>
+                        <tr><td>$\\cos \\alpha$</td><td>$\\dfrac{\\sqrt{3}}{2}$</td><td>$\\dfrac{\\sqrt{2}}{2}$</td><td>$\\dfrac{1}{2}$</td></tr>
+                        <tr><td>$\\tan \\alpha$</td><td>$\\dfrac{\\sqrt{3}}{3}$</td><td>$1$</td><td>$\\sqrt{3}$</td></tr>
+                        <tr><td>$\\cot \\alpha$</td><td>$\\sqrt{3}$</td><td>$1$</td><td>$\\dfrac{\\sqrt{3}}{3}$</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                `
+              },
+              {
+                id: 'b2',
+                title: '§2. Một số hệ thức về cạnh và góc trong tam giác vuông',
+                keywords: ['hệ thức cạnh và góc', 'giải tam giác vuông'],
+                content: `
+                  <h4>1. Hệ thức giữa cạnh và góc</h4>
+                  <div class="lt-formula">
+                    <strong>Trong $\\triangle ABC$ vuông tại $A$ (các cạnh $a = BC, b = AC, c = AB$).</strong>
+                    <ul>
+                      <li>$b = a \\cdot \\sin B = a \\cdot \\cos C$; $\\quad c = a \\cdot \\sin C = a \\cdot \\cos B$.</li>
+                      <li>$b = c \\cdot \\tan B = c \\cdot \\cot C$; $\\quad c = b \\cdot \\tan C = b \\cdot \\cot B$.</li>
+                    </ul>
+                  </div>
+                `
+              }
+            ]
+          },
+          {
+            id: 'c4',
+            shortName: 'C4 PT bậc hai & Viète',
+            fullName: 'CHƯƠNG 4: PHƯƠNG TRÌNH BẬC HAI VÀ ĐỊNH LÍ VIÈTE',
+            lessons: [
+              {
+                id: 'b1',
+                title: '§1. Công thức nghiệm phương trình bậc hai',
+                keywords: ['phương trình bậc hai', 'delta', 'công thức nghiệm'],
+                content: `
+                  <h4>1. Công thức nghiệm tổng quát</h4>
+                  <div class="lt-def">
+                    <strong>Phương trình bậc hai một ẩn:</strong> $ax^2 + bx + c = 0$ ($a \\neq 0$). Tính biệt thức $\\Delta = b^2 - 4ac$.
+                  </div>
+                  <div class="lt-formula">
+                    <strong>Biện luận nghiệm theo $\\Delta$.</strong>
+                    <ul>
+                      <li>Nếu $\\Delta > 0$: Phương trình có hai nghiệm phân biệt $x_{1,2} = \\dfrac{-b \\pm \\sqrt{\\Delta}}{2a}$.</li>
+                      <li>Nếu $\\Delta = 0$: Phương trình có nghiệm kép $x_1 = x_2 = -\\dfrac{b}{2a}$.</li>
+                      <li>Nếu $\\Delta < 0$: Phương trình vô nghiệm.</li>
+                    </ul>
+                  </div>
+                `
+              },
+              {
+                id: 'b2',
+                title: '§2. Định lí Viète và ứng dụng',
+                keywords: ['Viète', 'Vi-ét', 'tổng hai nghiệm', 'tích hai nghiệm', 'nhẩm nghiệm'],
+                content: `
+                  <h4>1. Định lí Viète</h4>
+                  <div class="lt-def">
+                    <strong>Định lí Viète.</strong> Nếu $x_1, x_2$ là hai nghiệm của phương trình $ax^2 + bx + c = 0$ ($a \\neq 0, \\Delta \\ge 0$) thì:
+                    $$\\heva{S &= x_1 + x_2 = -\\dfrac{b}{a} \\\\ P &= x_1 x_2 = \\dfrac{c}{a}}$$
+                  </div>
+                  <h4>2. Ứng dụng nhẩm nghiệm nhanh</h4>
+                  <div class="lt-formula">
+                    <strong>Hai trường hợp đặc biệt.</strong>
+                    <ul>
+                      <li>Nếu $a + b + c = 0 \\Rightarrow x_1 = 1, \\; x_2 = \\dfrac{c}{a}$.</li>
+                      <li>Nếu $a - b + c = 0 \\Rightarrow x_1 = -1, \\; x_2 = -\\dfrac{c}{a}$.</li>
+                    </ul>
+                  </div>
+                `
+              }
+            ]
+          },
+          {
+            id: 'c5',
+            shortName: 'C5 Đường tròn',
+            fullName: 'CHƯƠNG 5: ĐƯỜNG TRÒN',
+            lessons: [
+              {
+                id: 'b1',
+                title: '§1. Góc ở tâm, số đo cung và góc nội tiếp',
+                keywords: ['đường tròn', 'góc ở tâm', 'góc nội tiếp', 'số đo cung', 'wideparen'],
+                content: `
+                  <h4>1. Góc ở tâm và số đo cung</h4>
+                  <div class="lt-def">
+                    <strong>Định nghĩa.</strong> Số đo của cung nhỏ $\\wideparen{AB}$ bằng số đo của góc ở tâm chắn cung đó:
+                    $$\\text{sđ}\\wideparen{AB} = \\widehat{AOB}.$$
+                    Số đo của cung lớn bằng $360^\\circ$ trừ đi số đo của cung nhỏ có chung hai mút.
+                  </div>
+                  <h4>2. Góc nội tiếp</h4>
+                  <div class="lt-formula">
+                    <strong>Định lí.</strong> Trong một đường tròn, số đo của góc nội tiếp bằng nửa số đo của cung bị chắn:
+                    $$\\widehat{ACB} = \\dfrac{1}{2}\\,\\text{sđ}\\wideparen{AB}.$$
+                  </div>
+                  <div class="lt-warn">
+                    <strong>Hệ quả quan trọng.</strong> Góc nội tiếp chắn nửa đường tròn là <strong>góc vuông</strong> ($90^\\circ$). Các góc nội tiếp cùng chắn một cung thì bằng nhau.
+                  </div>
+                `
+              },
+              {
+                id: 'b2',
+                title: '§2. Độ dài cung tròn & Diện tích hình quạt tròn',
+                keywords: ['độ dài cung tròn', 'diện tích hình quạt tròn', 'chu vi đường tròn', 'diện tích hình tròn'],
+                content: `
+                  <h4>1. Công thức tính độ dài cung và diện tích hình quạt</h4>
+                  <div class="lt-formula">
+                    <strong>Trên đường tròn $(O; R)$, cung tròn có số đo $n^\\circ$.</strong>
+                    <ul>
+                      <li>Chu vi đường tròn: $C = 2\\pi R$; $\\quad$ Diện tích hình tròn: $S = \\pi R^2$.</li>
+                      <li><strong>Độ dài cung tròn $n^\\circ$:</strong> $l = \\dfrac{\\pi R n}{180}$.</li>
+                      <li><strong>Diện tích hình quạt tròn cung $n^\\circ$:</strong> $S_q = \\dfrac{\\pi R^2 n}{360} = \\dfrac{l \\cdot R}{2}$.</li>
+                    </ul>
+                  </div>
+                `
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // ============================================================================
+    // QUẢN LÝ TRẠNG THÁI, TÌM KIẾM & ĐIỀU HƯỚNG
+    // ============================================================================
+    const ALL_LESSONS = [];
+    MATH_DATA.forEach((grade) => {
+      grade.chapters.forEach((chapter) => {
+        chapter.lessons.forEach((lesson) => {
+          ALL_LESSONS.push({
+            gradeId: grade.id,
+            gradeName: grade.name,
+            chapterId: chapter.id,
+            chapterShortName: chapter.shortName,
+            chapterFullName: chapter.fullName,
+            lessonId: lesson.id,
+            title: lesson.title,
+            keywords: lesson.keywords || []
+          });
+        });
+      });
+    });
+
+    // Cập nhật số bài học trong popup tác giả
+    document.getElementById('stat-lessons').textContent = `${ALL_LESSONS.length}`;
+
+    // Mặc định mở Lớp 9 -> Chương 1 -> §2. Giải hệ phương trình bậc nhất hai ẩn
+    let state = {
+      gradeId: 'lop9',
+      chapterId: 'c1',
+      lessonId: 'b2'
+    };
+
+    function normalizeVN(str) {
+      return (str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd');
+    }
+
+    function parseHash() {
+      const hash = window.location.hash.replace(/^#/, '').trim();
+      if (!hash) return false;
+      const parts = hash.split('/');
+      if (parts.length !== 3) return false;
+      const [gId, cId, lId] = parts;
+      const match = ALL_LESSONS.find(
+        (x) => x.gradeId === gId && x.chapterId === cId && x.lessonId === lId
+      );
+      if (match) {
+        state = { gradeId: gId, chapterId: cId, lessonId: lId };
+        return true;
+      }
+      return false;
+    }
+
+    function syncHash() {
+      const nextHash = `#${state.gradeId}/${state.chapterId}/${state.lessonId}`;
+      if (window.location.hash !== nextHash) {
+        history.replaceState(null, '', nextHash);
+      }
+    }
+
+    function typesetMath(elements) {
+      if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+        window.MathJax.typesetPromise(elements).catch(() => {});
+      }
+    }
+
+    function render(scrollMobile = false) {
+      const grade = MATH_DATA.find((g) => g.id === state.gradeId) || MATH_DATA[0];
+      const chapter = grade.chapters.find((c) => c.id === state.chapterId) || grade.chapters[0];
+      const lesson = chapter.lessons.find((l) => l.id === state.lessonId) || chapter.lessons[0];
+
+      state = { gradeId: grade.id, chapterId: chapter.id, lessonId: lesson.id };
+      document.body.setAttribute('data-grade', grade.id);
+      syncHash();
+
+      // 1. Render 4 nút Khối lớp (1 hàng duy nhất)
+      const gradeGrid = document.getElementById('grade-grid');
+      gradeGrid.innerHTML = MATH_DATA.map((g) => `
+        <button type="button" class="grade-btn ${g.id === grade.id ? 'active' : ''}" data-grade="${g.id}">
+          ${g.name}
+        </button>
+      `).join('');
+
+      // 2. Render Chương
+      const chapterChips = document.getElementById('chapter-chips');
+      chapterChips.innerHTML = grade.chapters.map((c) => `
+        <button type="button" class="chip ${c.id === chapter.id ? 'active' : ''}" data-chapter="${c.id}">
+          ${c.shortName}
+        </button>
+      `).join('');
+
+      // 3. Render Nội dung bài học ở sidebar
+      const lessonList = document.getElementById('lesson-list');
+      lessonList.innerHTML = chapter.lessons.map((l) => `
+        <button type="button" class="bai-item ${l.id === lesson.id ? 'is-checked' : ''}" data-lesson="${l.id}">
+          ${l.title}
+        </button>
+      `).join('');
+
+      // 4. Render Nội dung bài học chính
+      document.getElementById('lt-eyebrow').textContent = `${grade.name.toUpperCase()} · ${chapter.fullName}`;
+      const titleEl = document.getElementById('lt-title');
+      const bodyEl = document.getElementById('lt-body');
+      titleEl.innerHTML = lesson.title;
+      bodyEl.innerHTML = lesson.content;
+
+      // Render công thức MathJax
+      typesetMath([lessonList, titleEl, bodyEl]);
+
+      // 5. Cập nhật nút Bài trước / Bài tiếp theo
+      const idx = ALL_LESSONS.findIndex(
+        (x) => x.gradeId === state.gradeId && x.chapterId === state.chapterId && x.lessonId === state.lessonId
+      );
+      document.getElementById('btn-prev').disabled = idx <= 0;
+      document.getElementById('btn-next').disabled = idx === -1 || idx >= ALL_LESSONS.length - 1;
+
+      if (scrollMobile && window.innerWidth < 992) {
+        document.getElementById('lt-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (scrollMobile) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    // Toast thông báo
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      box.textContent = msg;
+      box.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.remove('show'), 2200);
+    }
+
+    // ============================================================================
+    // SỰ KIỆN TƯƠNG TÁC
+    // ============================================================================
+    document.getElementById('grade-grid').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-grade]');
+      if (!btn) return;
+      const g = MATH_DATA.find((x) => x.id === btn.dataset.grade);
+      if (g) {
+        state = { gradeId: g.id, chapterId: g.chapters[0].id, lessonId: g.chapters[0].lessons[0].id };
+        render(true);
+      }
+    });
+
+    document.getElementById('chapter-chips').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-chapter]');
+      if (!btn) return;
+      const g = MATH_DATA.find((x) => x.id === state.gradeId);
+      const c = g?.chapters.find((x) => x.id === btn.dataset.chapter);
+      if (c) {
+        state.chapterId = c.id;
+        state.lessonId = c.lessons[0].id;
+        render(true);
+      }
+    });
+
+    document.getElementById('lesson-list').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-lesson]');
+      if (!btn) return;
+      state.lessonId = btn.dataset.lesson;
+      render(true);
+    });
+
+    // Ẩn / Hiện lời giải từng ví dụ
+    document.getElementById('lt-body').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-toggle-sol]');
+      if (!btn) return;
+      const ex = btn.closest('.lt-ex');
+      const sol = ex?.querySelector('.lt-sol');
+      if (!sol) return;
+      const isHidden = sol.classList.toggle('is-hidden');
+      btn.innerHTML = isHidden
+        ? '<i class="fa-regular fa-eye"></i> <span>Hiện lời giải</span>'
+        : '<i class="fa-regular fa-eye-slash"></i> <span>Ẩn lời giải</span>';
+    });
+
+    // Bài trước / Bài tiếp theo
+    document.getElementById('btn-prev').addEventListener('click', () => {
+      const idx = ALL_LESSONS.findIndex(
+        (x) => x.gradeId === state.gradeId && x.chapterId === state.chapterId && x.lessonId === state.lessonId
+      );
+      if (idx > 0) {
+        const prev = ALL_LESSONS[idx - 1];
+        state = { gradeId: prev.gradeId, chapterId: prev.chapterId, lessonId: prev.lessonId };
+        render(true);
+      }
+    });
+
+    document.getElementById('btn-next').addEventListener('click', () => {
+      const idx = ALL_LESSONS.findIndex(
+        (x) => x.gradeId === state.gradeId && x.chapterId === state.chapterId && x.lessonId === state.lessonId
+      );
+      if (idx >= 0 && idx < ALL_LESSONS.length - 1) {
+        const next = ALL_LESSONS[idx + 1];
+        state = { gradeId: next.gradeId, chapterId: next.chapterId, lessonId: next.lessonId };
+        render(true);
+      }
+    });
+
+    // Sao chép link bài học
+    document.getElementById('btn-copy-link').addEventListener('click', () => {
+      const textarea = document.createElement('textarea');
+      textarea.value = window.location.href;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Đã sao chép liên kết!');
+      } catch (err) {
+        showToast('Không thể sao chép tự động.');
+      }
+      document.body.removeChild(textarea);
+    });
+
+    // In bài học
+    document.getElementById('btn-print').addEventListener('click', () => {
+      window.print();
+    });
+
+    // Tìm kiếm nhanh không dấu
+    const searchInput = document.getElementById('search-input');
+    const searchClear = document.getElementById('search-clear');
+    const searchDropdown = document.getElementById('search-dropdown');
+
+    function handleSearch() {
+      const raw = searchInput.value.trim();
+      const q = normalizeVN(raw);
+      searchClear.classList.toggle('show', raw.length > 0);
+      if (!q) {
+        searchDropdown.classList.remove('show');
+        return;
+      }
+
+      const matches = ALL_LESSONS.filter((item) => {
+        const hay = normalizeVN(`${item.gradeName} ${item.chapterShortName} ${item.title} ${item.keywords.join(' ')}`);
+        return hay.includes(q);
+      }).slice(0, 8);
+
+      if (matches.length === 0) {
+        searchDropdown.innerHTML = `<div class="search-empty">Không tìm thấy bài học phù hợp với "${raw}".</div>`;
+      } else {
+        searchDropdown.innerHTML = matches.map((m) => `
+          <button type="button" class="search-item" data-g="${m.gradeId}" data-c="${m.chapterId}" data-l="${m.lessonId}">
+            <span class="search-item-title">${m.title}</span>
+            <span class="search-item-meta">${m.gradeName} · ${m.chapterShortName}</span>
+          </button>
+        `).join('');
+        typesetMath([searchDropdown]);
+      }
+      searchDropdown.classList.add('show');
+    }
+
+    searchInput.addEventListener('input', handleSearch);
+    searchInput.addEventListener('focus', () => {
+      if (searchInput.value.trim()) handleSearch();
+    });
+
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      searchClear.classList.remove('show');
+      searchDropdown.classList.remove('show');
+      searchInput.focus();
+    });
+
+    searchDropdown.addEventListener('click', (e) => {
+      const btn = e.target.closest('.search-item');
+      if (!btn) return;
+      state = { gradeId: btn.dataset.g, chapterId: btn.dataset.c, lessonId: btn.dataset.l };
+      searchInput.value = '';
+      searchClear.classList.remove('show');
+      searchDropdown.classList.remove('show');
+      render(true);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.search-wrap')) {
+        searchDropdown.classList.remove('show');
+      }
+    });
+
+    // Popup Thông tin tác giả
+    const authorOverlay = document.getElementById('author-modal-overlay');
+    const openAuthor = () => authorOverlay.classList.add('show');
+    const closeAuthor = () => authorOverlay.classList.remove('show');
+
+    document.getElementById('brand-trigger').addEventListener('click', openAuthor);
+    document.getElementById('brand-trigger').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openAuthor();
+      }
+    });
+    document.getElementById('author-modal-close').addEventListener('click', closeAuthor);
+    authorOverlay.addEventListener('click', (e) => {
+      if (e.target === authorOverlay) closeAuthor();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAuthor();
+    });
+
+    // Lắng nghe nút Back/Forward của trình duyệt
+    window.addEventListener('hashchange', () => {
+      if (parseHash()) render(true);
+    });
+
+    // Khởi chạy sau khi trang tải xong
+    window.addEventListener('load', () => {
+      parseHash();
+      render(false);
+    });
+  </script>
+</body>
+</html>
